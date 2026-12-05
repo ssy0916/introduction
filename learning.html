@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大模型应用学习路线 · 孙诗芸</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="subpage" data-page="about">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<section class="blk">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a><span aria-hidden="true">/</span><a href="about.html"><span class="zh">关于我</span><span class="en">About</span></a><span aria-hidden="true">/</span><span class="current"><span class="zh">大模型学习路线</span><span class="en">LLM Learning Path</span></span></nav>
+<p class="kicker">Learning timeline</p>
+<h2><span class="zh">大模型应用学习路线</span><span class="en">My LLM Learning Path</span></h2>
+<p class="lede"><span class="zh">目标岗位：AI 应用开发实习生（大模型应用方向）。以课程为基础，以项目为牵引，把每一次学习都落实为可运行、可验证的作品。</span><span class="en">Target: AI application development intern (LLM applications). I learn through coursework and projects, turning each stage into working, testable applications.</span></p>
+<div class="card target-card">
+<h3><span class="zh">学习目标</span><span class="en">Learning goal</span></h3>
+<p><span class="zh">不只停留在调用模型，而是理解从需求分析、数据处理、模型能力接入到接口服务、前端交互和测试部署的完整链路。</span><span class="en">Beyond simply calling a model, I aim to understand the full path from requirements and data to model integration, APIs, frontend interaction, testing and deployment.</span></p>
+<div class="chips"><span>Python</span><span>FastAPI</span><span>RAG</span><span>LangChain Agent</span><span>LangGraph</span><span>SSE</span><span>Git</span><span>unittest</span></div>
+</div>
+<div class="timeline">
+<article class="timeline-item">
+<div class="timeline-date">2024.09 — 2025.06</div>
+<div class="card">
+<h3><span class="zh">第一阶段：打牢编程与计算机基础</span><span class="en">Stage 1 · Programming foundations</span></h3>
+<p><span class="zh">从 C/C++、Python 和数据结构入手，训练问题拆解、代码实现与调试能力；同时学习数据库、计算机网络和计算机组成原理，为后续理解数据存储、接口通信与系统运行打下基础。</span><span class="en">I started with C/C++, Python and data structures, practising problem decomposition, implementation and debugging. Coursework in databases, networks and computer organization built the foundation for data storage, API communication and system behaviour.</span></p>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2025.09 — 2026.04</div>
+<div class="card">
+<h3><span class="zh">第二阶段：建立人工智能与数据思维</span><span class="en">Stage 2 · AI and data fundamentals</span></h3>
+<p><span class="zh">通过机器学习、人工智能基础和数据挖掘课程，了解特征、训练、评估与误差分析。竞赛训练则让我更加关注输入边界、结果正确性和验证过程，逐步养成“先看数据、再选方法、最后验证”的习惯。</span><span class="en">Courses in machine learning, AI fundamentals and data mining introduced features, training, evaluation and error analysis. Programming competitions reinforced input validation and verification, shaping a habit of inspecting data before choosing and validating a method.</span></p>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2026.05</div>
+<div class="card">
+<h3><span class="zh">第三阶段：大模型 API 与结构化输出</span><span class="en">Stage 3 · LLM APIs and structured output</span></h3>
+<p><span class="zh">在旅游行程助手中接入 DeepSeek API，学习设计结构化 Prompt、约束 JSON 输出，并使用高德 Web 服务补充实时 POI 数据。为保证结果可用，加入字段校验、解析失败重试、降级结果和 SSE 流式响应，也开始思考如何减少模型幻觉。</span><span class="en">In the travel planner, I integrated the DeepSeek API, designed structured prompts and constrained JSON output, and added real-time POI data from Amap. Validation, constrained retries, degradation and SSE streaming made the results more reliable and introduced practical anti-hallucination techniques.</span></p>
+<a class="detail-link inline-link" href="project-travel.html"><span class="zh">查看旅游行程助手 →</span><span class="en">View travel planner →</span></a>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2026.06</div>
+<div class="card">
+<h3><span class="zh">第四阶段：RAG、Agent 与会话状态</span><span class="en">Stage 4 · RAG, Agents and session state</span></h3>
+<p><span class="zh">在私人厨师 Agent 项目中，进一步学习文档切分、Embedding、余弦相似度检索和来源引用，使用 LangChain Agent 在本地菜谱工具与联网搜索之间自主选择工具，并通过 LangGraph SqliteSaver 按 thread_id 保存会话状态。</span><span class="en">The personal chef Agent introduced document chunking, embeddings, cosine retrieval and source citations. LangChain Agents selected between local recipe tools and web search, while LangGraph SqliteSaver persisted conversations by thread ID.</span></p>
+<a class="detail-link inline-link" href="project-chef.html"><span class="zh">查看私人厨师 Agent →</span><span class="en">View personal chef Agent →</span></a>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2026.10 — 2026.11</div>
+<div class="card">
+<h3><span class="zh">第五阶段：补齐数据与工程化能力</span><span class="en">Stage 5 · Data and engineering practice</span></h3>
+<p><span class="zh">霸王茶姬销量分析平台让我完整实践 CSV 导入、SQLite 索引、REST API、ECharts 可视化和自动化测试。我理解到，大模型应用同样需要稳定的数据链路、清晰的接口、异常处理和测试保障，而不是只关注模型回答。</span><span class="en">The beverage-sales analytics platform gave me end-to-end practice with CSV ingestion, SQLite indexes, REST APIs, ECharts and automated testing. It reinforced that LLM applications also depend on reliable data pipelines, clear APIs, error handling and tests.</span></p>
+<a class="detail-link inline-link" href="project-bawangchaji.html"><span class="zh">查看销量分析平台 →</span><span class="en">View analytics platform →</span></a>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2026.11</div>
+<div class="card">
+<h3><span class="zh">第六阶段：多人协作与 AI 平台实践</span><span class="en">Stage 6 · Teamwork and AI platforms</span></h3>
+<p><span class="zh">在“智耘”多人合作项目中，从个人开发转向团队分工与成果整合，接触技能、插件、知识库和应用等 AI 能力组织方式。通过数据侧工作台与材料整理，我进一步理解了数据、功能和展示之间需要一致的口径与可核验的证据。</span><span class="en">In the team-based Zhiyun project, I moved from solo development to shared responsibilities and integrated deliverables. Working with skills, plugins, knowledge bases and applications helped me understand how AI capabilities are organised, while data-workbench and documentation tasks reinforced the need for consistent, verifiable evidence.</span></p>
+<a class="detail-link inline-link" href="project-zhiyun.html"><span class="zh">查看智耘项目 →</span><span class="en">View Zhiyun project →</span></a>
+</div>
+</article>
+<article class="timeline-item next-step">
+<div class="timeline-date"><span class="zh">持续进行</span><span class="en">Ongoing</span></div>
+<div class="card">
+<h3><span class="zh">下一步：面向实习岗位继续深入</span><span class="en">Next · Preparing for an LLM internship</span></h3>
+<p><span class="zh">继续加强 Agent 评估、检索质量分析、日志与监控、接口安全和部署能力；通过复盘项目与补充测试，把“能够运行”进一步提升为“稳定、清晰、可维护”。</span><span class="en">I will keep improving Agent evaluation, retrieval analysis, logging, monitoring, API security and deployment, while using project reviews and additional tests to move from working prototypes to stable, maintainable applications.</span></p>
+</div>
+</article>
+</div>
+<div class="page-actions"><a class="repo" href="about.html">← <span class="zh">返回关于我</span><span class="en">About me</span></a><a class="repo" href="index.html"><span class="zh">返回首页</span><span class="en">Home</span></a></div>
+</div>
+</section>
+<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<nav class="dock" aria-label="Main navigation">
+  <a href="index.html" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span class="t"><span class="zh">首页</span><span class="en">Home</span></span><span class="e">Home</span></a>
+  <a href="about.html" data-s="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="t"><span class="zh">关于我</span><span class="en">About</span></span><span class="e">About</span></a>
+  <a href="projects.html" data-s="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t"><span class="zh">项目经历</span><span class="en">Projects</span></span><span class="e">Projects</span></a>
+  <a href="skills.html" data-s="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m13 5-3 14"/></svg><span class="t"><span class="zh">技能技术</span><span class="en">Skills</span></span><span class="e">Skills</span></a>
+  <a href="hometown.html" data-s="hometown"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="t"><span class="zh">家乡·宜昌</span><span class="en">Yichang</span></span><span class="e">Yichang</span></a>
+  <a href="contact.html" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t"><span class="zh">联系我</span><span class="en">Contact</span></span><span class="e">Contact</span></a>
+</nav>
+<p class="foot"><span class="zh">雾岚三峡 · 孙诗芸个人主页 · 宜昌</span><span class="en">Misty Gorges · Sun Shiyun · Yichang</span></p>
+</body>
+</html>

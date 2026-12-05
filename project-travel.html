@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅游行程助手 · 项目详情</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="subpage" data-page="projects">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<section class="blk">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a><span aria-hidden="true">/</span><a href="projects.html"><span class="zh">项目经历</span><span class="en">Projects</span></a><span aria-hidden="true">/</span><span class="current"><span class="zh">旅游行程助手</span><span class="en">Travel planner</span></span></nav>
+<p class="kicker">Project details</p>
+<h2><span class="zh">旅游行程助手</span><span class="en">Travel planner</span></h2>
+<p class="lede"><span class="zh">大模型与实时 POI 融合</span><span class="en">LLM with real-time POI data</span></p>
+<div class="card">
+      <h3><span class="zh">旅游行程助手 · 大模型与实时 POI 融合</span><span class="en">Travel planner · LLM + real-time POI</span><span class="tag">2026.05</span></h3>
+      <p class="muted">Java · Spring Boot · DeepSeek API · 高德 Web 服务 · OkHttp · Spring Data JPA · H2 · Vue 3</p>
+      <ul class="pts">
+        <li><span class="zh">输入城市、天数和预算，Java 服务装配高德实时数据与城市知识，调用 DeepSeek 生成每日上午 / 下午 / 晚上及预算分项的结构化 JSON。</span><span class="en">Given city, days and budget, the Java service assembles real-time Amap data and city knowledge, then DeepSeek produces structured JSON per day and budget item.</span></li>
+        <li><span class="zh">结构化输出：response_format=json_object，Jackson 忽略未知字段并校验 days 非空，首次解析失败追加约束重试 1 次。</span><span class="en">Structured output: response_format=json_object, Jackson ignores unknown fields and validates days, one constrained retry on parse failure.</span></li>
+        <li><span class="zh">防幻觉：不直接采信模型返回的坐标、门票、开放时间和图片；景点名唯一精确匹配才回填高德数据并标 verified，否则 unverified；外部调用限量（候选 20 / 注入 15 / 补全 8）。</span><span class="en">Anti-hallucination: model-returned coordinates, prices, hours and images are never trusted; Amap data backfilled only on unique exact match (verified, else unverified); external calls capped at 20 / 15 / 8.</span></li>
+        <li><span class="zh">降级与持久化：Key 缺失或两次解析失败返回 degraded=true 的完整结构；SseEmitter 推送 chunk / done / error（超时 180s）；行程按 deviceId 隔离，payload SHA-256 去重。</span><span class="en">Degradation & persistence: missing key or two parse failures yield a complete degraded=true structure; SseEmitter streams chunk / done / error (180s timeout); itineraries isolated per deviceId, deduplicated by payload SHA-256.</span></li>
+      </ul>
+      <a class="repo" href="https://github.com/ssy0916/travel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.9 18.2 5.2 18.2 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>github.com/ssy0916/travel</a>
+    </div>
+<div class="card">
+<h3><span class="zh">功能演示</span><span class="en">Demo screenshots</span></h3>
+<div class="project-gallery">
+<figure><img src="images/travel/home.png" alt="旅游行程助手首页，输入城市、天数和预算" loading="lazy"><figcaption><span class="zh">首页输入 · 城市 / 天数 / 预算</span><span class="en">Home input</span></figcaption></figure>
+<figure><img src="images/travel/destinations.png" alt="目的地推荐列表，融合高德实时 POI" loading="lazy"><figcaption><span class="zh">目的地推荐 · 高德实时 POI 数据</span><span class="en">Destinations</span></figcaption></figure>
+<figure><img src="images/travel/itinerary-detail.png" alt="每日行程详情，上午下午晚上分段" loading="lazy"><figcaption><span class="zh">行程详情 · 每日分时段安排</span><span class="en">Itinerary detail</span></figcaption></figure>
+<figure><img src="images/travel/itinerary-budget.png" alt="行程预算分项明细" loading="lazy"><figcaption><span class="zh">预算明细 · 分项费用估算</span><span class="en">Budget breakdown</span></figcaption></figure>
+</div>
+</div>
+<div class="card reveal">
+<h3><span class="zh">技术架构 · 从输入到结构化行程</span><span class="en">Architecture · from input to structured plan</span></h3>
+<div class="flow">
+<div class="step"><b><span class="zh">输入</span><span class="en">Input</span></b><span><span class="zh">城市 / 天数 / 预算</span><span class="en">City / days / budget</span></span></div>
+<span class="arrow">→</span>
+<div class="step"><b><span class="zh">数据装配</span><span class="en">Assemble</span></b><span><span class="zh">高德 POI + 城市知识</span><span class="en">Amap POI + knowledge</span></span></div>
+<span class="arrow">→</span>
+<div class="step"><b><span class="zh">模型补全</span><span class="en">LLM</span></b><span><span class="zh">DeepSeek 输出 JSON</span><span class="en">DeepSeek JSON output</span></span></div>
+<span class="arrow">→</span>
+<div class="step"><b><span class="zh">校验</span><span class="en">Verify</span></b><span><span class="zh">精确匹配回填 verified</span><span class="en">Exact match → verified</span></span></div>
+<span class="arrow">→</span>
+<div class="step"><b>SSE</b><span><span class="zh">chunk / done / error</span><span class="en">chunk / done / error</span></span></div>
+</div>
+<dl class="kv">
+<div><dt><span class="zh">防幻觉设计</span><span class="en">Anti-hallucination</span></dt><dd><span class="zh">不采信模型返回的坐标、门票、开放时间；景点名唯一精确匹配才回填高德真实数据并标 verified。</span><span class="en">Never trust model-returned coordinates, prices or hours; backfill Amap data only on unique exact match and mark verified.</span></dd></div>
+<div><dt><span class="zh">结构化输出</span><span class="en">Structured output</span></dt><dd><span class="zh">response_format=json_object + Jackson 忽略未知字段、校验 days 非空，解析失败追加约束重试 1 次。</span><span class="en">response_format=json_object, Jackson ignores unknowns and validates days, one constrained retry on parse failure.</span></dd></div>
+<div><dt><span class="zh">降级与兜底</span><span class="en">Graceful degradation</span></dt><dd><span class="zh">Key 缺失或两次解析失败返回 degraded=true 的完整结构，预算分项不编造。</span><span class="en">Missing key or two parse failures return a complete degraded=true structure without fabricated budgets.</span></dd></div>
+<div><dt><span class="zh">持久化与隔离</span><span class="en">Persistence & isolation</span></dt><dd><span class="zh">行程按 deviceId 隔离，payload SHA-256 去重；SseEmitter 超时 180s。</span><span class="en">Itineraries isolated per deviceId, deduplicated by SHA-256; SseEmitter timeout 180s.</span></dd></div>
+</dl>
+</div>
+<div class="card note reveal">
+<h3><span class="zh">面试讲解要点</span><span class="en">Interview talking points</span></h3>
+<ul class="pts">
+<li><span class="zh">大模型的坐标/门票不可信怎么办？——只把模型当内容生成器，事实性字段一律用高德实时数据精确匹配回填，匹配不上就标 unverified。</span><span class="en">What if model coordinates/prices are untrustworthy? Treat the LLM as a content generator; backfill factual fields from Amap on exact match, else mark unverified.</span></li>
+<li><span class="zh">如何保证输出结构稳定？——强约束 json_object + Jackson 容错 + 失败重试 + 完整降级结构，四层兜底。</span><span class="en">How is output structure kept stable? Four layers: json_object constraint, tolerant Jackson parsing, retry, and a complete fallback structure.</span></li>
+<li><span class="zh">为什么要 SHA-256 去重？——同一用户重复提交相同行程不重复落库，避免数据膨胀与重复计费。</span><span class="en">Why SHA-256 dedup? Identical resubmissions by a user don't create duplicate records, avoiding bloat and double counting.</span></li>
+</ul>
+</div>
+<div class="page-actions"><a class="repo" href="projects.html">← <span class="zh">返回项目列表</span><span class="en">All projects</span></a><a class="repo" href="index.html"><span class="zh">返回首页</span><span class="en">Home</span></a></div>
+</div>
+</section>
+<div class="lightbox" aria-hidden="true"><button class="close" type="button" aria-label="Close">×</button><img src="" alt=""></div>
+<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<nav class="dock" aria-label="Main navigation">
+  <a href="index.html" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span class="t"><span class="zh">首页</span><span class="en">Home</span></span><span class="e">Home</span></a>
+  <a href="about.html" data-s="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="t"><span class="zh">关于我</span><span class="en">About</span></span><span class="e">About</span></a>
+  <a href="projects.html" data-s="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t"><span class="zh">项目经历</span><span class="en">Projects</span></span><span class="e">Projects</span></a>
+  <a href="skills.html" data-s="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m13 5-3 14"/></svg><span class="t"><span class="zh">技能技术</span><span class="en">Skills</span></span><span class="e">Skills</span></a>
+  <a href="hometown.html" data-s="hometown"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="t"><span class="zh">家乡·宜昌</span><span class="en">Yichang</span></span><span class="e">Yichang</span></a>
+  <a href="contact.html" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t"><span class="zh">联系我</span><span class="en">Contact</span></span><span class="e">Contact</span></a>
+</nav>
+<p class="foot"><span class="zh">雾岚三峡 · 孙诗芸个人主页 · 宜昌</span><span class="en">Misty Gorges · Sun Shiyun · Yichang</span></p>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>长大智耘农业智能体平台 · 孙诗芸</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="subpage" data-page="projects">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<section class="blk">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a><span aria-hidden="true">/</span><a href="projects.html"><span class="zh">项目经历</span><span class="en">Projects</span></a><span aria-hidden="true">/</span><span class="current"><span class="zh">长大智耘</span><span class="en">Zhiyun</span></span></nav>
+<p class="kicker">Team project</p>
+<h2><span class="zh">长大智耘 · 农业智能体平台</span><span class="en">Zhiyun · Agricultural Agent Platform</span></h2>
+<p class="lede"><span class="zh">多人合作项目。通过统一能力接口连接农业专用模型、插件与应用，为科研开发者和农业任务使用者提供网页、小程序与扩展开发能力。</span><span class="en">A collaborative platform connecting agricultural models, plugins and applications through unified capability interfaces, with web, WeChat mini-program and developer tools.</span></p>
+<div class="metric-grid">
+<div class="metric"><strong>6</strong><span><span class="zh">类能力运行方式</span><span class="en">capability runtimes</span></span></div>
+<div class="metric"><strong>10</strong><span><span class="zh">条垂域评测题设计</span><span class="en">designed evaluation cases</span></span></div>
+<div class="metric"><strong>Web + 小程序</strong><span><span class="zh">多端使用入口</span><span class="en">multi-platform access</span></span></div>
+</div>
+<div class="card">
+<h3><span class="zh">项目概述</span><span class="en">Overview</span><span class="tag">多人合作 · 2026.11</span></h3>
+<p class="muted">React 19 · TypeScript · Java 21 · Spring Boot · Node.js · Python · PyTorch · H2 / MySQL · 微信小程序</p>
+<ul class="pts">
+<li><span class="zh">面向农业专用模型接入、开发与应用服务，用户可通过 React 网页或微信小程序使用对话、技能、插件和农业应用；开发者可将专业方法、外部接口或模型封装为可调试、审核和发布的能力。</span><span class="en">The platform supports agricultural model integration, development and application services. Users access chat, skills, plugins and apps through React web or WeChat, while developers package methods, APIs and models as debuggable, reviewable capabilities.</span></li>
+<li><span class="zh">Skill、Plugin 与 App 构成扩展体系，Capability Broker 支持 remote-http、remote-mcp、local-node、local-python、zhiyun-model 和 zhiyun-gpu 六类运行方式，并结合权限、限流和审计进行统一调用。</span><span class="en">Skills, Plugins and Apps form the extension system. Capability Broker supports six runtime types—remote HTTP/MCP, local Node/Python, Zhiyun models and GPU—with permissions, rate limits and auditing.</span></li>
+<li><span class="zh">已接入 cac / FSC-147 少样本计数模型：用户上传图片并框选最多 3 个目标样例，GPU Worker 执行后返回估计数量及标注热力图。项目贡献是模型接入、任务编排与结果回传，并非自研该模型。</span><span class="en">The integrated cac / FSC-147 few-shot counting model accepts an image and up to three example boxes, then a GPU worker returns an estimated count and annotated heatmap. The project contribution is integration, orchestration and result delivery—not development of the model itself.</span></li>
+</ul>
+</div>
+<div class="card contribution-card">
+<h3><span class="zh">我的职责 · 数据侧与垂域智能体</span><span class="en">My role · Data and domain-agent design</span></h3>
+<p><span class="zh">我负责数据侧与垂直领域智能体的场景及评测设计。围绕“灌溉决策与依据溯源”，将任务明确为是否需要灌溉、灌多少、依据是什么、上次执行是否成功四类问题，重点设计数据规范、知识溯源与评测边界。</span><span class="en">I was responsible for data and domain-agent scenario and evaluation design. For irrigation decisions and evidence tracing, I defined four task types: whether to irrigate, how much, the supporting evidence, and whether the previous action succeeded.</span></p>
+<ul class="pts">
+<li><span class="zh">设计 13 列实测读数字典与 16 列农业知识块字典，并整理设备状态、控制指令、执行回执及配套导入模板，区分实际执行值与目标值。</span><span class="en">Designed a 13-column sensor-reading dictionary, a 16-column agricultural knowledge-chunk dictionary, and templates for device states, commands and execution receipts, distinguishing actual values from targets.</span></li>
+<li><span class="zh">制定“文件＋页码／设备＋时间戳”的引用方式，以及无依据时拒答、超范围问题不编造数值、资料冲突需取舍等规则。</span><span class="en">Defined evidence references using file + page or device + timestamp, with rules for refusing unsupported answers, avoiding invented values and handling conflicting sources.</span></li>
+<li><span class="zh">构建 10 条评测题设计，覆盖单跳事实、条件推理、实测结合、执行闭环、边界拒答和冲突取舍，并设计依据命中、是否编造、可复现性与导入校验等评分维度。</span><span class="en">Designed 10 evaluation cases covering factual retrieval, conditional reasoning, sensor evidence, execution feedback, refusal and conflicting evidence, with scoring dimensions for evidence, fabrication, reproducibility and import validation.</span></li>
+</ul>
+<p class="muted"><span class="zh">说明：以上内容呈现的是数据与评测体系设计，不将尚未验收的计划写成已完成成果，也不宣称测试通过率或实际农业效果。</span><span class="en">Note: this section presents data and evaluation-system design. Unverified plans are not described as completed results, and no test pass rate or real-world agricultural impact is claimed.</span></p>
+</div>
+<div class="card">
+<h3><span class="zh">界面与历史任务记录</span><span class="en">Interfaces and historical task record</span></h3>
+<div class="project-gallery">
+<figure><img src="images/projects/zhiyun/web-home.png" alt="长大智耘网页用户端首页" loading="lazy"><figcaption><span class="zh">网页用户端 · 对话、应用与工作空间入口</span><span class="en">Web user interface</span></figcaption></figure>
+<figure><img src="images/projects/zhiyun/mini-home.png" alt="长大智耘微信小程序首页" loading="lazy"><figcaption><span class="zh">微信小程序 · 农业任务使用入口</span><span class="en">WeChat mini-program</span></figcaption></figure>
+<figure><img src="images/projects/zhiyun/count-history.png" alt="少样本计数历史任务与结果" loading="lazy"><figcaption><span class="zh">少样本计数 · 历史任务与结果</span><span class="en">Few-shot counting history</span></figcaption></figure>
+<figure><img src="images/projects/zhiyun/count-heatmap.png" alt="少样本计数标注热力图" loading="lazy"><figcaption><span class="zh">历史结果产物 · 标注热力图</span><span class="en">Annotated result heatmap</span></figcaption></figure>
+</div>
+<p class="muted"><span class="zh">一条 2026.10.14 的历史记录显示，模型估计数量为 50.4 objects，界面记录执行 3 步、用时 32 秒。50.4 是模型估计值而非准确率，32 秒是该次界面执行时长而非纯模型推理耗时。</span><span class="en">A historical task dated 14 Oct 2026 recorded an estimated 50.4 objects and three interface steps in 32 seconds. The estimate is not an accuracy score, and the interface duration is not pure model-inference time.</span></p>
+</div>
+<div class="page-actions"><a class="repo" href="projects.html">← <span class="zh">返回项目列表</span><span class="en">All projects</span></a><a class="repo" href="index.html"><span class="zh">返回首页</span><span class="en">Home</span></a></div>
+</div>
+</section>
+<div class="lightbox" aria-hidden="true"><button class="close" type="button" aria-label="Close">×</button><img src="" alt=""></div>
+<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<nav class="dock" aria-label="Main navigation">
+  <a href="index.html" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span class="t"><span class="zh">首页</span><span class="en">Home</span></span><span class="e">Home</span></a>
+  <a href="about.html" data-s="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="t"><span class="zh">关于我</span><span class="en">About</span></span><span class="e">About</span></a>
+  <a href="projects.html" data-s="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t"><span class="zh">项目经历</span><span class="en">Projects</span></span><span class="e">Projects</span></a>
+  <a href="skills.html" data-s="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m13 5-3 14"/></svg><span class="t"><span class="zh">技能技术</span><span class="en">Skills</span></span><span class="e">Skills</span></a>
+  <a href="hometown.html" data-s="hometown"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="t"><span class="zh">家乡·宜昌</span><span class="en">Yichang</span></span><span class="e">Yichang</span></a>
+  <a href="contact.html" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t"><span class="zh">联系我</span><span class="en">Contact</span></span><span class="e">Contact</span></a>
+</nav>
+<p class="foot"><span class="zh">雾岚三峡 · 孙诗芸个人主页 · 宜昌</span><span class="en">Misty Gorges · Sun Shiyun · Yichang</span></p>
+</body>
+</html>
